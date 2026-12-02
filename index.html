@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080e18"><title>Universal Cornea Care Mission | AI Experience</title>
+<meta name="theme-color" content="#0C1A3A"><title>Universal Cornea Care Mission | AI Experience</title>
 <link rel="stylesheet" href="./styles.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg">
 </head>
 <body>
@@ -21,9 +21,9 @@
     </div>
     <div class="section-intro"><div><h2>SELECT AN AI EXPERIENCE</h2></div></div>
     <div class="home-grid">
-      <button class="experience-card" data-experience="infection"><img src="./assets/logos/infection_home.png" alt="AI corneal infection logo"><span><strong>AI Corneal Infection Classifier</strong><small>Explore three AI model demonstrations.</small></span><b>›</b></button>
-      <button class="experience-card" data-experience="kerato"><img src="./assets/logos/keratoconus_home.png" alt="Keratoconus logo"><span><strong>Keratoconus Progression Classifier</strong><small>Explore three progression demonstrations.</small></span><b>›</b></button>
-      <button class="experience-card" data-experience="kpop"><img src="./assets/logos/keratoplasty_home.png" alt="Keratoplasty logo"><span><strong>Keratoplasty Outcome Prediction Model</strong><small>Explore the 60-second workflow.</small></span><b>›</b></button>
+      <button class="experience-card" data-experience="infection"><span class="tile-art"><img src="./assets/logos/infection_home.png" alt="AI corneal infection logo"></span><span class="tile-body"><em class="tile-num">01</em><strong>AI Corneal Infection Classifier</strong><small>Explore three AI model demonstrations.</small><i class="tile-cta">Explore <b>→</b></i></span></button>
+      <button class="experience-card" data-experience="kerato"><span class="tile-art"><img src="./assets/logos/keratoconus_home.png" alt="Keratoconus logo"></span><span class="tile-body"><em class="tile-num">02</em><strong>Keratoconus Progression Classifier</strong><small>Explore three progression demonstrations.</small><i class="tile-cta">Explore <b>→</b></i></span></button>
+      <button class="experience-card" data-experience="kpop"><span class="tile-art"><img src="./assets/logos/keratoplasty_home.png" alt="Keratoplasty logo"></span><span class="tile-body"><em class="tile-num">03</em><strong>Keratoplasty Outcome Prediction Model</strong><small>Explore the 60-second workflow.</small><i class="tile-cta">Explore <b>→</b></i></span></button>
     </div>
     <footer>UNIVERSAL CORNEA CARE MISSION <span>CLINICAL AI EXPERIENCE</span></footer>
   </section>
@@ -31,6 +31,19 @@
     <button class="back-button" id="options-back">← Back</button>
     <div class="screen-heading"><img id="options-logo" src="./assets/logos/infection_home.png" alt=""><div><div id="options-eyebrow" class="eyebrow"></div><h2 id="options-title"></h2><p id="options-description"></p></div></div>
     <div id="option-list" class="option-grid"></div>
+  </section>
+  <section id="question-screen" class="screen hidden">
+    <button class="back-button" id="question-back">← Back</button>
+    <div class="question-layout">
+      <figure class="question-patient"><span class="qp-art"><img id="question-image" src="" alt=""></span><figcaption><span id="question-code"></span><strong id="question-patient"></strong></figcaption></figure>
+      <div class="question-panel">
+        <div id="question-eyebrow" class="eyebrow"></div>
+        <h2 id="question-title"></h2>
+        <p id="question-lead"></p>
+        <div id="answer-list" class="answer-grid" role="group" aria-labelledby="question-title"></div>
+        <div id="locked-in" class="locked-in hidden" role="status" aria-live="polite"></div>
+      </div>
+    </div>
   </section>
   <section id="player-screen" class="screen player-screen hidden">
     <div class="player-toolbar"><button class="back-button" id="player-back">← Back</button><button class="fullscreen-button" id="fullscreen-button">⛶ Full screen</button></div>

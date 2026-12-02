@@ -1,4 +1,4 @@
-const CACHE='uccm-shell-v5-readable-player-fix';
+const CACHE='uccm-shell-v6-sightconnect-patients';
 const FILES=['./','./index.html','./styles.css','./config.js','./app.js','./manifest.webmanifest','./icons/icon.svg','./assets/logos/uccm_mission_logo.jpg','./assets/logos/infection_home.png','./assets/logos/keratoconus_home.png','./assets/logos/keratoplasty_home.png','./assets/models/model1_detect.png','./assets/models/model2_differentiate.png','./assets/models/model3_monitor.png','./assets/cases/infection_model1_case_a.jpg','./assets/cases/infection_model1_case_b.jpg','./assets/cases/infection_model1_case_c.jpg','./assets/cases/infection_model2_case_a.jpg','./assets/cases/infection_model2_case_b.jpg','./assets/cases/keratoconus_case_a.png','./assets/cases/keratoconus_case_b.png','./assets/cases/keratoconus_case_c.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
