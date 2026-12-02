@@ -351,33 +351,10 @@ footer span { color: var(--peach); }
   overflow: hidden;
   margin-bottom: clamp(8px, 1.2vh, 12px);
 }
-.option-art img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-.case-card .option-art img { object-fit: cover; }
-/* Artwork with captions baked into the image (model cards read "MONITOR",
-   keratoconus images read "CASE A/B/C"): show the graphic and hide the old
-   caption, so the on-screen titles (Determine, Patient A/B/C) are the only labels.
-   --keep = share of the image height kept; --ar = image height / width. */
-.model-card .option-art,
-.case-card:not(.photo) .option-art,
-#question-screen:not(.photo) .qp-art {
-  --keep: .805; --ar: 1;
-  container-type: size;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.model-card .option-art,
-.case-card.model-art .option-art { --keep: .63; --ar: 1.12; }
-.model-card .option-art img,
-.case-card:not(.photo) .option-art img,
-#question-screen:not(.photo) .qp-art img {
-  flex: 0 0 auto;
-  width: min(100cqw, calc(100cqh / (var(--ar) * var(--keep))));
-  height: auto;
-  object-fit: fill;
-  clip-path: inset(0 0 calc((1 - var(--keep)) * 100%) 0);
-  margin-bottom: calc(min(100cqw, calc(100cqh / (var(--ar) * var(--keep)))) * var(--ar) * (var(--keep) - 1));
-}
+.option-art { position: relative; }
+.option-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.case-card.photo .option-art img { object-fit: cover; }
+/* New square artwork (no baked-in captions): shown whole, centred */
 .option-card strong { flex: 0 0 auto; display: block; padding: 0 4px; font-size: clamp(17px, min(1.25vw, 2.4vh), 22px); font-weight: 800; line-height: 1.25; }
 .option-card small { flex: 0 0 auto; display: block; padding: 0 4px 2px; color: var(--orange); font-size: clamp(12px, 1.4vh, 14px); font-weight: 800; letter-spacing: .14em; margin-top: 4px; }
 
@@ -400,8 +377,8 @@ footer span { color: var(--peach); }
   padding: clamp(8px, 1.2vh, 12px);
   animation: rise .45s both;
 }
-.qp-art { flex: 1 1 0; min-height: 0; display: grid; place-items: center; background: var(--navy); border-radius: 12px; overflow: hidden; }
-.qp-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.qp-art { position: relative; flex: 1 1 0; min-height: 0; display: grid; place-items: center; background: var(--navy); border-radius: 12px; overflow: hidden; }
+.qp-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 #question-screen.photo .qp-art img { object-fit: cover; }
 .question-patient figcaption { flex: 0 0 auto; padding: clamp(8px, 1.2vh, 12px) 6px 2px; display: flex; flex-direction: column; gap: 2px; }
 .question-patient figcaption span { color: var(--orange); font-size: clamp(11px, 1.3vh, 13px); font-weight: 800; letter-spacing: .14em; }
@@ -665,4 +642,97 @@ footer span { color: var(--peach); }
   .locked-in { padding: 6px 12px 9px; font-size: 14px; }
   .locked-in small { display: none; }
   .li-badge { width: 26px; height: 26px; }
+}
+
+/* =====================================================================
+   RESPONSIVE FIXES (Dec 2026) — targeted, laptop/desktop (>1024px) unchanged
+   ===================================================================== */
+
+/* Square artwork (model icons, keratoconus Pentacam icons): always whole,
+   centred, with a small margin so it never touches the card border */
+.option-card:not(.photo) .option-art img,
+#question-screen:not(.photo) .qp-art img {
+  inset: clamp(4px, .5vw, 8px);
+  width: calc(100% - 2 * clamp(4px, .5vw, 8px));
+  height: calc(100% - 2 * clamp(4px, .5vw, 8px));
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ---------- Tablet portrait (701–1024px) ---------- */
+@media (min-width: 701px) and (max-width: 1024px) and (orientation: portrait) {
+  /* home: one card per row, art beside text (same as narrow portrait) */
+  .home-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); row-gap: 14px; max-width: 720px; }
+  .home-grid > .experience-card { display: flex; grid-row: auto; flex-direction: row; }
+  .tile-art { flex: 0 0 36%; min-height: 0; }
+  .tile-art img { height: auto; width: 100%; max-height: 100%; }
+  .tile-body { flex: 1 1 auto; justify-content: center; }
+  /* model / patient selection: two cards, third full width */
+  .option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .option-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* question: image takes the free height, panel only as tall as its content */
+  .question-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
+  .question-panel { justify-content: flex-start; overflow: visible; gap: 8px; padding: 20px 24px 22px 28px; }
+  .answer-grid { flex: 0 0 auto; grid-auto-rows: auto; margin-top: 4px; }
+  .answer-card { min-height: 0; max-height: none; padding: 16px 12px; gap: 8px; }
+  .ans-ic { width: 60px; height: 60px; font-size: 32px; }
+  #question-screen .qp-art img { object-fit: contain; }
+}
+
+/* ---------- Mobile (≤700px) ---------- */
+@media (max-width: 700px) {
+  /* Home: let the screen scroll naturally so no card or button is clipped */
+  #home-screen { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  #home-screen .home-grid { flex: 0 0 auto; grid-template-rows: none; grid-auto-rows: auto; row-gap: 12px; }
+  #home-screen .experience-card { min-height: 0; align-items: stretch; }
+  #home-screen .tile-art { flex: 0 0 34%; padding: 10px; }
+  #home-screen .tile-art img { width: 100%; height: auto; max-height: none; }
+  #home-screen .tile-body { padding: 12px 14px 14px; gap: 4px; }
+  #home-screen .tile-cta { margin-top: 6px; min-height: 40px; display: inline-flex; align-items: center; }
+  #home-screen footer { margin-top: 4px; }
+
+  /* Question screen: compact panel, properly sized clinical image */
+  #question-screen { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; gap: 8px; }
+  #question-screen .question-layout { flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  #question-screen .question-patient { flex: 0 0 auto; padding: 8px; }
+  #question-screen .qp-art { flex: 0 0 auto; width: 100%; aspect-ratio: 3 / 2; max-height: 40vh; }
+  #question-screen:not(.photo) .qp-art { aspect-ratio: 1 / 1; max-height: 36vh; }
+  #question-screen .qp-art img { object-fit: contain; }
+  #question-screen .question-patient figcaption { padding: 6px 4px 0; }
+  #question-screen .question-patient figcaption strong { font-size: 17px; }
+  #question-screen .question-panel { flex: 0 0 auto; justify-content: flex-start; overflow: visible; gap: 6px; padding: 14px 14px 14px 18px; }
+  #question-screen .question-panel h2 { font-size: 21px; }
+  #question-screen .question-panel > p { font-size: 14px; line-height: 1.4; }
+  #question-screen .answer-grid { flex: 0 0 auto; grid-auto-rows: auto; gap: 8px; margin-top: 4px; }
+  #question-screen .answer-card { min-height: 56px; max-height: none; padding: 8px 12px; gap: 12px; }
+  #question-screen .ans-ic { width: 42px; height: 42px; font-size: 24px; }
+  #question-screen .ans-txt { gap: 2px; }
+  #question-screen .ans-txt strong { font-size: 16px; }
+  #question-screen .ans-txt small { font-size: 12.5px; line-height: 1.3; }
+  #question-screen .locked-in { padding: 10px 14px 13px; font-size: 15px; }
+}
+
+/* Short phones: keep every answer on screen without scrolling */
+@media (max-width: 700px) and (max-height: 760px) {
+  #question-screen .qp-art { max-height: 29vh; }
+  #question-screen:not(.photo) .qp-art { max-height: 29vh; }
+  #question-screen .question-patient figcaption { flex-direction: row; align-items: baseline; gap: 8px; }
+  #question-screen .question-panel { padding: 12px 12px 12px 16px; gap: 4px; }
+  #question-screen .question-panel h2 { font-size: 19px; }
+  #question-screen .question-panel > p { font-size: 13px; }
+  #question-screen .answer-card { min-height: 50px; padding: 6px 12px; }
+  #question-screen .ans-ic { width: 38px; height: 38px; font-size: 22px; }
+}
+
+/* Home tiles: larger logos on landscape screens (laptop, desktop, landscape tablet).
+   The logo fills most of the artwork area and stays square and centred. */
+@media (min-width: 701px) and (orientation: landscape) {
+  .tile-art { container-type: size; }
+  .tile-art img {
+    width: min(84cqw, 84cqh);
+    height: auto;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 1;
+  }
 }
